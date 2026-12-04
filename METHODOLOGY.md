@@ -10,9 +10,9 @@ Estimate, for each place of worship in a county, the number of people who attend
 
 | Source | Use | Notes |
 |---|---|---|
-| Cooperative Election Study (CES) 2025 Common Content, `CES25_Common.dta` (n = 17,000) | Religion shares and monthly attendance rates, national | Variables: `religpew`, `religpew_protestant`, `religpew_t`, `pew_churatd`, weight `commonweight` |
-| U.S. Religion Census (USRC) 2020, county file `USRC_counties.csv` (ASARB) | Adherents and congregations per religious body per county | "Adherents" = members, their children, and non-member attendees (Grammich 2023). 217 of 372 bodies report adherents. |
-| OpenStreetMap (OSM) `amenity=place_of_worship`, Salt Lake County, exported 2026-11-09 via Overpass (ODbL) | Locations of places of worship | 719 points |
+| Cooperative Election Study (CES) 2025 Common Content, `datasets/CES25_Common.dta` (n = 17,000) | Religion shares and monthly attendance rates, national | Variables: `religpew`, `religpew_protestant`, `religpew_t`, `pew_churatd`, weight `commonweight` |
+| U.S. Religion Census (USRC) 2020, county file `datasets/USRC_counties.csv` (ASARB) | Adherents and congregations per religious body per county | "Adherents" = members, their children, and non-member attendees (Grammich 2023). 217 of 372 bodies report adherents. |
+| OpenStreetMap (OSM) `amenity=place_of_worship`, Salt Lake County, exported 2026-11-09 via Overpass (ODbL), `datasets/utah_places_of_worship.geojson` | Locations of places of worship | 719 points |
 | U.S. Census 2020 total population: 331,449,281 | Converts CES shares to people | Same year as USRC |
 | Pew Research Center (2025a), *Religious attendance and congregational involvement* | Plausibility check | About one-third of U.S. adults attend at least monthly |
 
@@ -50,7 +50,7 @@ A_c = national USRC adherents of all bodies in category c (only bodies that repo
 - r_c < 1: rolls include people who don't attend monthly (e.g., LDS membership records include inactive members).
 - r_c > 1: some attenders are not on any reported roll, e.g., members of bodies that report no adherent counts. This absorbs those bodies without estimating them separately.
 - USRC bodies with no matching CES category (e.g., Bahá'í Faith, Unitarian Universalist Association) use the **overall** ratio across all categories, R = Σ Attenders_c / Σ A_c, not a religion-specific ratio. CES has no answer option for these religions; their members are in "Something else". These bodies are small:
-  - **Bahá'í Faith USA:** 178,727 adherents in USRC 2020, 0.11% of all USRC adherents and about 0.05% of the U.S. population (Grammich 2023, Table 1; `USRC_counties.csv`).
+  - **Bahá'í Faith USA:** 178,727 adherents in USRC 2020, 0.11% of all USRC adherents and about 0.05% of the U.S. population (Grammich 2023, Table 1; `datasets/USRC_counties.csv`).
   - **Unitarian Universalist Association:** 201,541 adherents, 0.13% of USRC adherents (same sources).
   - **Sikhs:** the American Sikh Council reports 307 congregations but no adherent count, so this ratio never applies to Sikhs. They fall under "bodies with no adherent count" (3.4).
   - Pew's 2023–24 Religious Landscape Study puts all "other world religions" (which includes both Bahá'í and Sikh) at <1% of U.S. adults combined, and gives no separate figure for either (Pew Research Center 2025b).
@@ -61,10 +61,14 @@ A_c = national USRC adherents of all bodies in category c (only bodies that repo
 Bodies with no adherent count get no attenders (their attenders are absorbed by r_c; see 3.3).
 
 ### 3.5 Places of worship
-- **Excluded:** LDS temples; transient chapels (hospital, airport, cemetery, wedding chapels, shrines); LDS Institute of Religion buildings (most attendees also attend a home ward, the stronger network).
+- **Excluded:** LDS temples; transient chapels (hospital, airport, cemetery, wedding chapels, shrines); LDS Institute of Religion buildings (most attendees also attend a home ward, the stronger network); OSM points that aren't places of worship (schools, event venues, businesses, offices), identified by name.
 - **Included:** university chapels and prison chapels. Prison chapels are reported separately to see whether, and why, they receive attenders.
-- **Matching:** the OSM `denomination` tag is mapped to a USRC body. A generic tag (e.g., `baptist`) maps to a Protestant family; those sites are assigned to the family's bodies in the county in proportion to adherents. If `denomination` is missing, a non-Christian `religion` tag (e.g., `muslim`) is used.
-- **Unmatched:** sites with no usable tag get zero attenders and are flagged.
+- **Matching** (`mappings/osm_tags.csv`; the first rule that applies wins):
+  1. The OSM `denomination` tag is mapped to a USRC body. A generic tag (e.g., `baptist`) maps to a Protestant family; those sites are assigned to the family's bodies in the county in proportion to adherents.
+  2. If `denomination` is missing, a non-Christian `religion` tag (e.g., `muslim`) is used. `religion=christian` is too broad to use.
+  3. If neither tag matches, the site's **name** is searched for keywords: specific ones first (e.g., "Nazarene", "Vineyard", "Baptist"), then generic ones ("church", "christian", "fellowship", "iglesia"). Finally, any site that has a name but matched nothing else is treated as a generic name.
+- **Generic names** (e.g., "Valley Christian Church", "Lifestone Church") are assumed to be independent churches and mapped to Nondenominational, with low confidence. Rules are general keywords rather than site-by-site lookups, so they apply to any county. In Salt Lake County: 621 sites match by denomination tag, 17 by religion tag, 24 by a specific name and about 26 by a generic name.
+- **Unmatched:** unnamed sites with no usable tag get zero attenders and are flagged. Many are likely untagged LDS meetinghouses (e.g., building outlines in Riverton and South Jordan; one checked against Google Maps was an LDS chapel); they are not assumed Nondenominational.
 
 ### 3.6 Congregations per site
 For body g in a county with K_g USRC congregations and S_g matched sites:
@@ -114,7 +118,8 @@ Attenders are split equally across a body's congregations in the county.
 - Tradition-specific share of children (LDS households have more children).
 - Atheist/agnostic monthly attenders (about 0.7% of attenders) are dropped.
 - Unequal congregation sizes (e.g., weight by building size or service times).
-- Use place names (e.g., "Ward", "Baptist") to classify sites without tags.
+- Verify each generic-name site ("… Christian Church", "… Community Church") individually, e.g., by web search, recording the source and date; and identify unnamed sites by address. In v1 these are assumed Nondenominational or left unmatched.
+- Identify unnamed OSM sites (13 of 719 in Salt Lake County, likely mostly LDS meetinghouses) by matching each to the nearest place in Overture Maps Places (open data, CDLA Permissive 2.0 / Apache 2.0, national coverage, includes religious organizations). Google Maps is not suitable: its terms do not allow storing place details for a published dataset.
 - Validate OSM coverage both ways: a sample of OSM sites against directories, and directories against OSM.
 - Compare ward sizes with external LDS data.
 - Model prison congregations explicitly (inmates are group-quarters residents in the synthetic population).
@@ -129,3 +134,4 @@ Attenders are split equally across a body's congregations in the county.
 - Pew Research Center (2025b). *Religious Landscape Study (RLS), 2023–24.* https://www.pewresearch.org/religious-landscape-study/
 - Jiang, N., Yin, F., Wang, B., & Crooks, A. T. (2024). A large-scale geographically explicit synthetic population with social networks for the United States. *Scientific Data* 11:1204.
 - OpenStreetMap contributors, Overpass API export (ODbL).
+- Overture Maps Foundation. *Places* theme. https://docs.overturemaps.org/guides/places

@@ -21,7 +21,7 @@ denomination,pentecostal,,Pentecostal,medium,generic
 denomination,apostolic,,Pentecostal,low,usually Apostolic/Oneness Pentecostal
 denomination,foursquare,263,,high,
 denomination,episcopal,193,,high,
-denomination,anglican,,Episcopalian,medium,"OSM uses anglican for both Episcopal Church and ACNA; split by adherents"
+denomination,anglican,,Episcopalian,medium,OSM uses anglican for both Episcopal Church and ACNA; split by adherents
 denomination,united_church_of_christ,443,,high,
 denomination,nondenominational,500,,high,
 denomination,free_evangelical,203,,high,Evangelical Free Church of America
@@ -55,6 +55,8 @@ name_exclude,mortuary,,,high,transient chapel
 name_exclude,wedding,,,high,transient chapel
 name_exclude,shrine,,,medium,no regular congregation
 name_exclude,institute of religion,,,high,LDS Institute; attendees belong to home wards
+name_exclude,fort douglas post chapel,,,high,military chapel; user decision
+name_exclude,white memorial chapel,,,medium,likely event venue; user decision
 name_contains,latter-day saints,151,,high,
 name_contains,latter day saints,151,,high,
 name_contains,kingdom hall,272,,high,
@@ -109,3 +111,4 @@ name_contains,bible center,,Nondenominational or Independent Church,low,GENERIC 
 name_contains,worship center,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
 name_contains,fellowship,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
 name_contains,christian,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
+name_any,,,Nondenominational or Independent Church,low,any named site no other rule matched; assumed independent church; verify (future work)
