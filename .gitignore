@@ -3,3 +3,6 @@ vcs.xml
 .claude/
 .mcp.json
 datasets/
+outputs/
+__pycache__/
+.pytest_cache/

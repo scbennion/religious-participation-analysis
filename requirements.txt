@@ -1,0 +1,13 @@
+# Python 3.14. Install: python -m venv .venv && .venv/bin/pip install -r requirements.txt
+pandas==3.1.1
+numpy==2.5.5
+geopandas==1.2.0
+pyogrio==0.13.0
+shapely==2.2.0
+# interactive map in church_pipeline.ipynb (GeoDataFrame.explore)
+folium==1.0.0
+mapclassify==2.11.0
+matplotlib==3.11.2
+# running notebooks and tests
+ipykernel==7.4.0
+pytest==9.2.0

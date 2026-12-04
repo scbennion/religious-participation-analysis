@@ -31,6 +31,9 @@ outputs/                  # generated; git-ignored
 - Write-in matching = lowercase + strip, then exact match.
 Pipeline steps below are sections of `church_pipeline.py`, each a few short functions. A `run(county)` function chains them.
 
+## Setup
+`python -m venv .venv && .venv/bin/pip install -r requirements.txt`. When adding a library, add it (pinned) to `requirements.txt`.
+
 ## Data facts
 - **CES** (`datasets/CES25_Common.dta`): weight `commonweight`. Religion: `religpew`, Protestant family `religpew_protestant`, write-in `religpew_t`. Attendance: `pew_churatd`. Monthly+ = {"More than once a week", "Once a week", "Once or twice a month"}; drop "Don't know" and missing.
 - **USRC** (`datasets/USRC_counties.csv`): the last two rows are a blank row and a `FIPS == "Total"` row. Drop both by value, not index. `Congregations` and `Adherents` contain commas; read with `low_memory=False`. Key = `Group Code`. A missing adherent count stays NaN, never 0.
@@ -53,24 +56,24 @@ Pipeline steps below are sections of `church_pipeline.py`, each a few short func
 4. **sites**
    - Exclude temples (`building == "temple"`) and sites matching `name_exclude` rows (transient chapels, Institute buildings, non-worship points).
    - Flag prison/jail/correctional sites, but keep them.
-   - Match via `osm_tags.csv`. Generic tags get a family; assign those sites to the family's bodies in proportion to adherents, using largest remainder.
+   - Match via `osm_tags.csv`. Generic tags get a family; assign those sites to the family's bodies in proportion to congregations not already covered by specifically tagged sites (fall back to all congregations if none are left), using largest remainder.
    - Every site gets a `match_status`.
 5. **allocate**
    - For each body, spread K_g congregations over S_g sites as evenly as possible. Sort sites by OSM id so the result is reproducible.
    - If K_g < S_g, give one per site and flag it.
    - If S_g = 0, the body's attenders are unplaced.
-   - Attenders split equally across the body's congregations.
+   - Body attenders are rounded to whole people once (in `county_bodies`); `split_evenly` then splits them into whole numbers per congregation, so conservation is exact.
    - Congregation id = `{site_id}-{n}`.
 
 ## Outputs (`outputs/{county_slug}/`)
-- `sites.geojson`: site_id, name, category, usrc_group_code, n_congregations, attenders, match_status, flags
+- `sites.geojson`: site_id, name, category, usrc_group_code, n_congregations, attenders (building total), attenders_per_congregation (average), match_status, match_rule, issues
 - `congregations.csv`: congregation_id, site_id, usrc_group_code, attenders
 - `unplaced.csv`: usrc_group_code, group_name, attenders, reason
 - `category_ratios.csv`: category, n, monthly_rate, attenders_national, adherents_national, ratio
 - `validation_report.txt`
 
 ## Validation (a `validate` section in `church_pipeline.py`; keep it simple)
-- assert: placed + unplaced = county attenders per body (within rounding)
+- assert: placed + unplaced = county attenders per body (exact; whole numbers)
 - assert: every category used has n ≥ 30
 - list: unmatched OSM tags; USRC bodies without a category
 - print: national attenders / adult population vs 1/3 (Pew)
@@ -79,7 +82,7 @@ Pipeline steps below are sections of `church_pipeline.py`, each a few short func
 - print: prison sites with attenders and the reason
 
 ## Tests (pytest)
-Use tiny hand-made DataFrames. Test:
+Use tiny hand-made DataFrames. Run `.venv/bin/python -m pytest -q`. Test:
 - the spread factor k
 - the n < 30 merge
 - even congregation spreading, including K < S

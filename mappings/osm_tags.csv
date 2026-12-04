@@ -21,7 +21,7 @@ denomination,pentecostal,,Pentecostal,medium,generic
 denomination,apostolic,,Pentecostal,low,usually Apostolic/Oneness Pentecostal
 denomination,foursquare,263,,high,
 denomination,episcopal,193,,high,
-denomination,anglican,,Episcopalian,medium,OSM uses anglican for both Episcopal Church and ACNA; split by adherents
+denomination,anglican,,Episcopalian,medium,OSM uses anglican for both Episcopal Church and ACNA; split by congregations
 denomination,united_church_of_christ,443,,high,
 denomination,nondenominational,500,,high,
 denomination,free_evangelical,203,,high,Evangelical Free Church of America
@@ -31,11 +31,10 @@ denomination,salvation_army,403,,high,
 denomination,lubavitch,FGS,,high,Chabad
 denomination,conservative;reform,,Jewish,medium,tagged with two Jewish movements
 denomination,house_of_aaron,,,low,Aaronic Order (Utah); no USRC body -> unmatched
-denomination,christian,,,low,too generic -> unmatched
 religion,muslim,267,,high,used only when denomination is missing
 religion,jewish,,Jewish,medium,used only when denomination is missing
 religion,buddhist,,Buddhist,medium,used only when denomination is missing
-religion,hindu,,Hindu,medium,used only when denomination is missing
+religion,hindu,895,,medium,used only when denomination is missing; OSM places of worship tagged hindu are almost always temples
 religion,unitarian_universalist,435,,high,used only when denomination is missing
 religion,spiritualist,303,,medium,used only when denomination is missing
 religion,scientologist,,,low,no USRC body -> unmatched
@@ -102,7 +101,7 @@ name_contains,masjid,267,,high,
 name_contains,islamic,267,,high,
 name_contains,synagogue,,Jewish,high,
 name_contains,buddhist,,Buddhist,high,
-name_contains,hindu,,Hindu,high,
+name_contains,hindu,895,,high,temple (not yoga/meditation group)
 name_contains,iglesia ni,,,low,Iglesia ni Cristo: no USRC body -> unmatched
 name_contains,church,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
 name_contains,iglesia,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)

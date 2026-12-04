@@ -34,7 +34,7 @@ A category must have **at least 30 CES respondents**. A Protestant family below 
 
 **Respondents who answered "Something else" or "Nothing in particular" but attend monthly+** (about 16% of weighted monthly attenders) are handled in two steps:
 1. Clear denominational write-ins (`religpew_t`, e.g., "Baptist", "Catholic") are recoded to their category (`mappings/ces_writeins.csv`). Write-ins of just "Christian" (including misspellings) and similar answers ("born again", "follower of Christ") are recoded to Nondenominational. These respondents were offered Protestant and Catholic, chose "Something else", and described themselves only as Christian. That fits Christians who don't identify with any denomination. Their monthly attendance (45%, n = 112) is in line with Nondenominational Protestants (55%).
-2. The rest are spread across categories in proportion to each category's attenders, using the factor
+2. The rest (14.8% of all monthly attenders in CES 2025) are spread across all categories in proportion to each category's attenders, using the factor
 
   k = (Σ_c M_c + M_spread) / Σ_c M_c
 
@@ -64,7 +64,7 @@ Bodies with no adherent count get no attenders (their attenders are absorbed by 
 - **Excluded:** LDS temples; transient chapels (hospital, airport, cemetery, wedding chapels, shrines); LDS Institute of Religion buildings (most attendees also attend a home ward, the stronger network); OSM points that aren't places of worship (schools, event venues, businesses, offices), identified by name.
 - **Included:** university chapels and prison chapels. Prison chapels are reported separately to see whether, and why, they receive attenders.
 - **Matching** (`mappings/osm_tags.csv`; the first rule that applies wins):
-  1. The OSM `denomination` tag is mapped to a USRC body. A generic tag (e.g., `baptist`) maps to a Protestant family; those sites are assigned to the family's bodies in the county in proportion to adherents.
+  1. The OSM `denomination` tag is mapped to a USRC body. A generic tag (e.g., `baptist`) maps to a Protestant family; those sites are assigned to the family's bodies in the county in proportion to their USRC congregations that don't already have a specifically tagged site (each site is one congregation's building).
   2. If `denomination` is missing, a non-Christian `religion` tag (e.g., `muslim`) is used. `religion=christian` is too broad to use.
   3. If neither tag matches, the site's **name** is searched for keywords: specific ones first (e.g., "Nazarene", "Vineyard", "Baptist"), then generic ones ("church", "christian", "fellowship", "iglesia"). Finally, any site that has a name but matched nothing else is treated as a generic name.
 - **Generic names** (e.g., "Valley Christian Church", "Lifestone Church") are assumed to be independent churches and mapped to Nondenominational, with low confidence. Rules are general keywords rather than site-by-site lookups, so they apply to any county. In Salt Lake County: 621 sites match by denomination tag, 17 by religion tag, 24 by a specific name and about 26 by a generic name.
@@ -76,7 +76,7 @@ For body g in a county with K_g USRC congregations and S_g matched sites:
 - If K_g < S_g, each site gets one congregation, and the body is flagged.
 - If S_g = 0, the body's attenders are reported as **unplaced**.
 
-Attenders are split equally across a body's congregations in the county.
+Attenders are split equally across a body's congregations in the county. All county counts are whole people: a body's attenders are rounded once, then split into whole numbers as evenly as possible (e.g., 101 over 5 congregations = 21, 20, 20, 20, 20), so totals are conserved exactly.
 
 ## 4. Assumptions
 1. Children attend at the same rate as adults in their tradition (applied by using total population, not adults).
@@ -99,7 +99,7 @@ Attenders are split equally across a body's congregations in the county.
 ## 6. Known weaknesses
 - CES estimates for small categories rest on 45–200 respondents.
 - The national LDS ratio likely understates Utah LDS attendance.
-- Generic OSM tags (e.g., `baptist`) are split by adherent share rather than identified.
+- Generic OSM tags (e.g., `baptist`) are split by congregation counts rather than identified.
 - OSM maps buildings, not congregations; congregation counts per building are inferred.
 - USRC and CES measure different things: congregational rolls vs. self-identification.
 - Bodies without a CES category (e.g., Bahá'í, Unitarian Universalist) use the overall ratio R, a rough fill-in rather than a religion-specific estimate.
