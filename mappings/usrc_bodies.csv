@@ -1,0 +1,373 @@
+group_code,group_name,category,confidence,has_adherents,in_salt_lake,note
+001,Advent Christian Church,Adventist,high,True,False,
+003,African Methodist Episcopal Church,Methodist,high,True,True,
+005,African Methodist Episcopal Zion Church,Methodist,high,True,False,
+009,Albanian Orthodox Diocese of America,Eastern or Greek Orthodox,high,True,False,
+012,Alliance of Baptists,Baptist,high,False,False,
+015,Amana Church Society,Other Protestant,medium,True,False,Amana (pietist)
+016,Ambassadors Amish-Mennonite,Other Protestant,high,True,False,Anabaptist
+017,American Baptist Association,Baptist,high,True,False,
+019,American Baptist Churches in the USA,Baptist,high,True,True,
+022,American Carpatho-Russian Orthodox Diocese,Eastern or Greek Orthodox,high,True,False,
+030,American Presbyterian Church,Presbyterian,high,False,False,
+031,"Amish Groups, undifferentiated",Other Protestant,high,True,False,Anabaptist
+033,Anglican Church in North America,Episcopalian,high,False,True,Anglican
+034,"Antiochian Orthodox Christian Archdiocese of North America, The",Eastern or Greek Orthodox,high,True,True,
+040,Apostolic Christian Church of America,Other Protestant,medium,True,False,Apostolic Christian (Anabaptist-pietist)
+042,"Apostolic Faith Mission of Portland, OR",Pentecostal,high,False,False,
+045,Apostolic Lutheran Church of America,Lutheran,high,False,False,
+047,Association of Reformed Baptist Churches of America,Baptist,high,False,False,Reformed Baptist
+049,Armenian Apostolic Church of America (Catholicosate of Cilicia),Roman Catholic,low,True,False,independent/Old Catholic body
+050,Armenian Church of North America (Catholicosate of Etchmiadzin),Roman Catholic,low,True,False,independent/Old Catholic body
+051,Armenian Evangelical Churches (Additional),Congregational or United Church of Christ,medium,False,True,Armenian Evangelical: Congregational heritage
+053,Assemblies of God,Pentecostal,high,True,True,
+055,Associate Reformed Presbyterian Church,Presbyterian,high,False,False,
+056,Baha'i Faith USA,No CES category,high,True,True,Baha'i; overall ratio R
+057,Converge Worldwide / Baptist General Conference,Baptist,high,False,True,
+058,Association of Messianic Congregations,Other Protestant,low,False,False,Messianic: members may answer Jewish or Christian
+059,Baptist Missionary Association of America,Baptist,high,False,False,
+061,Beachy Amish-Mennonite Churches,Other Protestant,high,True,False,Anabaptist
+062,Berea Amish-Mennonite,Other Protestant,high,True,False,Anabaptist
+063,Berean Fellowship of Churches,Nondenominational or Independent Church,low,False,False,Bible churches
+065,"Bethel Ministerial Association, Inc.",Pentecostal,low,False,False,Oneness
+067,Fellowship of Fundamentalist Bible Churches,Nondenominational or Independent Church,low,False,False,Bible churches
+069,Bible Presbyterian Church (General Synod),Presbyterian,high,False,False,
+070,"Bruderhof Communities, Inc.",Other Protestant,high,True,False,Anabaptist
+071,"Brethren Church, The (Ashland, Ohio)",Other Protestant,medium,False,False,Brethren
+073,Bible Fellowship Church,Other Protestant,medium,True,False,
+075,Brethren In Christ Church,Other Protestant,high,False,False,Anabaptist
+078,"Bulgarian Eastern Orthodox Diocese of the USA, Canada and Australia",Eastern or Greek Orthodox,high,True,False,
+081,Catholic Church,Roman Catholic,high,True,True,
+082,Central Baptist Association,Baptist,high,True,False,
+084,Calvary Chapel Fellowship Churches,Nondenominational or Independent Church,medium,False,True,"Calvary Chapel: evangelical network, usually self-described nondenominational"
+086,Canadian and American Reformed Churches,Reformed,high,False,False,
+087,Christadelphian,Other Protestant,low,False,False,Christadelphian: non-trinitarian
+089,Christian and Missionary Alliance,Other Protestant,medium,True,True,Christian and Missionary Alliance (CES write-ins put it under Something else)
+093,Christian Church (Disciples of Christ),Church of Christ or Disciples of Christ,high,True,True,
+097,Christian Churches and Churches of Christ,Church of Christ or Disciples of Christ,high,True,True,
+101,Christian Methodist Episcopal Church,Methodist,high,True,False,
+105,Christian Reformed Church in North America,Reformed,high,True,True,
+110,"Church of Christ (Holiness), U.S.A.",Holiness,high,False,False,
+111,"Church of Christ, Scientist",No CES category,medium,False,True,Christian Science
+120,"Church of God of the Apostolic Faith, Inc.",Pentecostal,high,False,False,
+121,Church of God General Conference,Adventist,medium,True,False,Church of God General Conference (Abrahamic Faith)
+122,"Church of God by Faith, Inc.",Pentecostal,medium,False,False,
+123,"Church of God (Anderson, Indiana)",Holiness,high,True,False,
+124,"Unity Churches, Association of",No CES category,medium,False,True,Unity
+125,Church of God (Apostolic),Pentecostal,high,False,False,
+127,"Church of God (Cleveland, Tennessee)",Pentecostal,high,True,True,
+133,Church of God (Seventh Day),Adventist,high,False,True,
+141,Church of God in Christ,Pentecostal,high,True,True,COGIC
+143,"Church of Christ, Mennonite",Other Protestant,high,True,False,Anabaptist
+145,Church of God of Prophecy,Pentecostal,high,False,True,
+146,"Church of God, Mountain Assembly, Inc.",Pentecostal,high,False,False,
+149,"Church of Jesus Christ, The (Bickertonites)",Mormon,medium,False,False,Latter Day Saint movement; members may answer Mormon
+151,Church of Jesus Christ of Latter-day Saints,Mormon,high,True,True,
+155,"Church of Our Lord Jesus Christ of the Apostolic Faith, Inc.",Pentecostal,high,True,False,Oneness Pentecostal
+157,Church of the Brethren,Other Protestant,high,True,False,Church of the Brethren
+163,Church of the Lutheran Brethren of America,Lutheran,high,False,False,
+164,Church of the Lutheran Confession,Lutheran,high,False,False,
+165,Church of the Nazarene,Holiness,high,True,True,
+167,Churches of Christ,Church of Christ or Disciples of Christ,high,True,True,
+168,Churches of Christ in Christian Union,Holiness,medium,False,False,
+171,"Churches of God, General Conference",Other Protestant,medium,True,False,Winebrenner Churches of God (pietist)
+172,Communion of Reformed Evangelical Churches,Reformed,medium,False,False,CREC
+173,Community of Christ,Mormon,medium,False,True,Latter Day Saint movement (formerly RLDS); members may answer Mormon
+175,National Association of Congregational Christian Churches,Congregational or United Church of Christ,high,True,True,
+176,"Congregational Christian Churches, Additional (not part of any national CCC body)",Congregational or United Church of Christ,high,True,False,
+177,Congregational Holiness Church,Pentecostal,medium,False,False,Congregational Holiness: Pentecostal Holiness
+179,Venture Church Network,Baptist,medium,False,True,Venture Church Network = former Conservative Baptist Association
+180,Congregational Methodist Church,Methodist,high,False,False,
+181,Conservative Congregational Christian Conference,Congregational or United Church of Christ,high,True,False,
+183,Conservative Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+184,Covenant Reformed Presbyterian Church,Presbyterian,high,False,False,
+185,Cumberland Presbyterian,Presbyterian,high,True,False,
+186,Coptic Orthodox Church,Eastern or Greek Orthodox,high,True,False,
+187,Cumberland Presbyterian Church in America,Presbyterian,high,True,False,
+190,Elim Fellowship,Pentecostal,medium,False,False,
+193,Episcopal Church,Episcopalian,high,True,True,
+197,"Evangelical Church, The",Methodist,medium,True,False,Evangelical Church: EUB/Methodist heritage
+198,"Evangelical Association of Reformed, and Congregational Christian Churches",Congregational or United Church of Christ,high,False,False,
+199,Evangelical Congregational Church,Methodist,low,False,False,Evangelical Congregational Church: EUB heritage
+201,Evangelical Covenant Church,Other Protestant,medium,True,False,Evangelical Covenant (pietist)
+202,Eritrean Orthodox,Eastern or Greek Orthodox,high,True,False,
+203,Evangelical Free Church of America,Other Protestant,medium,False,True,Evangelical Free Church; could be Nondenominational
+204,Ethiopian Orthodox,Eastern or Greek Orthodox,high,True,False,
+207,Evangelical Lutheran Church in America,Lutheran,high,True,True,
+209,Evangelical Lutheran Synod,Lutheran,high,True,True,
+210,Federation of Reformed Churches,Reformed,high,False,False,
+211,Fellowship of Evangelical Bible Churches,Other Protestant,low,False,False,
+213,Fellowship of Evangelical Churches,Other Protestant,low,True,False,
+215,Evangelical Methodist Church,Methodist,high,False,False,
+216,Evangelical Presbyterian Church,Presbyterian,high,False,False,
+217,Bible Holiness Church,Holiness,medium,False,False,
+220,Association of Free Lutheran Congregations,Lutheran,high,True,False,
+221,Free Methodist Church--USA,Methodist,medium,True,False,Free Methodist: Wesleyan Holiness; could be Holiness
+222,Free Presbyterian Church of North America,Presbyterian,high,False,False,
+223,National Association of Free Will Baptists,Baptist,high,True,False,
+224,Free Church of Scotland (Continuing),Presbyterian,high,False,False,
+225,Friends United Meeting,Other Protestant,high,True,False,Quaker
+227,Free Reformed Churches of North America,Reformed,high,False,False,
+231,General Association of General Baptists,Baptist,high,True,False,
+232,Full Gospel Baptist Church Fellowship,Baptist,medium,True,False,Baptist-charismatic; could be Pentecostal
+233,General Church of the New Jerusalem,No CES category,medium,False,False,Swedenborgian
+237,US Conference of Mennonite Brethren Churches,Other Protestant,high,True,True,Anabaptist
+239,Swedenborgian Church,No CES category,medium,True,False,Swedenborgian
+242,Georgian Orthodox Parishes in the United States,Eastern or Greek Orthodox,high,True,False,
+243,Grace Gospel Fellowship,Nondenominational or Independent Church,low,False,False,dispensational Bible churches
+244,Charis Fellowship,Other Protestant,medium,False,False,Grace Brethren
+246,Greek Orthodox Archdiocese of America,Eastern or Greek Orthodox,high,True,True,
+247,"Holiness Church Of God, Inc., The",Holiness,medium,False,False,
+248,Heritage Reformed Congregations,Reformed,high,True,False,
+251,Holy Orthodox Church in North America,Eastern or Greek Orthodox,high,True,True,
+255,Lutheran Congregations in Mission for Christ,Lutheran,high,True,True,
+256,International Fellowship of Bible Churches,Nondenominational or Independent Church,low,False,False,Bible churches
+260,International Fellowship of Christian Assemblies,Pentecostal,medium,False,False,
+262,International Council of Community Churches,Nondenominational or Independent Church,medium,False,False,community churches
+263,"Foursquare Gospel, International Church of the",Pentecostal,high,True,True,
+264,International Churches of Christ,Church of Christ or Disciples of Christ,high,True,True,
+265,International Pentecostal Church of Christ,Pentecostal,high,False,False,
+267,Muslim Estimate,Muslim,high,True,True,
+268,Jain,No CES category,high,False,False,Jain
+270,Conservative Judaism,Jewish,high,True,True,
+271,Reform Judaism,Jewish,high,True,True,
+272,Jehovah's Witnesses,Jehovah's Witness,high,True,True,
+274,Latvian Evangelical Lutheran Church in America,Lutheran,high,False,False,
+275,Reconstructionist Judaism,Jewish,high,True,True,
+276,Orthodox Judaism,Jewish,high,True,False,
+278,Maranatha Amish-Mennonite,Other Protestant,high,True,False,Anabaptist
+279,Lumber River Annual Conference of the Holiness Methodist Church,Methodist,medium,False,False,Holiness Methodist
+282,Mennonite Christian Fellowship,Other Protestant,high,True,False,Anabaptist
+283,Lutheran Church--Missouri Synod,Lutheran,high,True,True,
+284,American Association of Lutheran Churches,Lutheran,high,False,False,
+286,Eastern Pennsylvania Mennonite Church,Other Protestant,high,True,False,Anabaptist
+288,Mennonite Church USA,Other Protestant,high,True,False,Anabaptist
+290,Metropolitan Community Churches,Other Protestant,medium,True,False,Metropolitan Community Churches
+291,Missionary Church,Holiness,low,True,False,Missionary Church: holiness-pietist
+292,Moravian Church in America--Alaska Province,Other Protestant,high,False,False,Moravian
+293,Moravian Church in America--Northern Province,Other Protestant,high,True,False,Moravian
+295,Moravian Church in America--Southern Province,Other Protestant,high,True,False,Moravian
+300,"National Baptist Convention, USA, Inc.",Baptist,high,True,True,
+301,"National Baptist Convention of America, Inc.",Baptist,high,True,False,
+302,"National Missionary Baptist Convention, Inc.",Baptist,high,True,False,
+303,National Spiritualist Association of Churches,No CES category,high,False,False,Spiritualist
+304,"National Primitive Baptist Convention, USA, Inc.",Baptist,high,True,False,
+307,Netherlands Reformed Congregations,Reformed,high,False,False,
+308,New Testament Association of Independent Baptist Church,Baptist,high,False,False,
+309,New Apostolic Church USA,Other Protestant,low,False,True,New Apostolic Church
+310,Midwest Beachy Amish-Mennonite,Other Protestant,high,True,False,Anabaptist
+313,North American Baptist Conference,Baptist,high,False,False,
+314,North American Lutheran Church,Lutheran,high,False,False,
+315,North American Old Roman Catholic Church,Roman Catholic,low,False,False,independent/Old Catholic body
+324,Old Order River Brethren,Other Protestant,high,True,False,Anabaptist
+326,(Original) Church of God,Pentecostal,low,False,False,ambiguous Church of God
+328,Evangelical Friends Church International,Other Protestant,high,True,False,Quaker
+329,Open Bible Churches,Pentecostal,high,True,True,
+330,Macedonian Orthodox Church: American Diocese,Eastern or Greek Orthodox,high,True,False,
+331,Orthodox Church in America,Eastern or Greek Orthodox,high,True,False,
+333,Malankara Orthodox Syrian Church,Eastern or Greek Orthodox,high,True,False,
+334,Malankara Archdiocese of the Syrian Orthodox Church in North America,Eastern or Greek Orthodox,high,True,False,
+335,Orthodox Presbyterian Church,Presbyterian,high,False,True,
+336,Convention of Original Free Will Baptist Churches,Baptist,high,True,False,
+338,Independent Yearly Meetings of Friends,Other Protestant,high,True,False,Quaker
+339,Pentecostal Church of God,Pentecostal,high,False,False,
+346,Fire-Baptized Holiness Church of the Americas,Pentecostal,medium,False,False,Fire-Baptized Holiness: Pentecostal Holiness
+347,"Pentecostal Free Will Baptist Church, Inc.",Pentecostal,medium,False,False,Pentecostal Free Will Baptist: Pentecostal in practice
+350,Pillar Ministries,Other Protestant,low,False,False,unknown
+352,Polish National Catholic Church,Roman Catholic,low,False,False,independent/Old Catholic body
+353,Christian Brethren (Open Plymouth Brethren),Other Protestant,medium,False,False,Plymouth Brethren
+354,Presbyterian Reformed Church,Presbyterian,high,False,False,
+355,Presbyterian Church (U.S.A.),Presbyterian,high,True,True,
+356,Presbyterian Church in America,Presbyterian,high,True,True,
+361,Primitive Baptists Associations,Baptist,high,True,False,
+362,"Primitive Baptists, Eastern District Association of",Baptist,high,True,False,
+363,Primitive Methodist Church in the USA,Methodist,high,False,False,
+364,"Progressive National Baptist Convention, Inc.",Baptist,high,True,False,
+365,Progressive Primitive Baptists,Baptist,high,False,False,
+369,Protestant Reformed Churches in America,Reformed,high,True,False,
+371,Reformed Church in America,Reformed,high,True,False,
+373,Reformed Church in the United States,Reformed,high,True,False,
+375,Reformed Episcopal Church,Episcopalian,high,False,False,Anglican
+379,Reformed Mennonite Church,Other Protestant,high,True,False,"Anabaptist (Mennonite), despite ""Reformed"" in name"
+380,Reformed Presbyterian Church General Assembly,Presbyterian,high,False,False,
+382,"Reformed Presbyterian Church, Hanover Presbytery",Presbyterian,high,False,False,
+383,Reformed Presbyterian Church of North America,Presbyterian,high,True,False,
+384,Reformed Zion Union Apostolic Church,Methodist,medium,True,False,Reformed Zion Union Apostolic: Black Methodist
+388,General Association of Regular Baptist Churches,Baptist,high,False,True,
+389,Unaffiliated Friends Meetings,Other Protestant,high,True,False,Quaker
+390,Conservative Yearly Meeting of Friends,Other Protestant,high,True,False,Quaker
+391,Friends General Conference,Other Protestant,high,True,True,Quaker
+393,"Friends General Conference and Friends United Meeting, dually aligned meetings",Other Protestant,high,True,False,Quaker
+395,Romanian Orthodox Archdiocese in Americas,Eastern or Greek Orthodox,high,True,False,
+400,Patriarchal Parishes of the Russian Orthodox Church in the USA,Eastern or Greek Orthodox,high,True,False,
+401,Russian Orthodox Church Outside of Russia,Eastern or Greek Orthodox,high,True,True,
+403,Salvation Army,Holiness,medium,True,True,Salvation Army: Wesleyan Holiness
+405,Schwenkfelder Church,Other Protestant,medium,True,False,
+408,Shinto,No CES category,high,False,False,
+410,Serbian Orthodox Church in North America,Eastern or Greek Orthodox,high,True,True,
+413,Seventh-day Adventist Church,Adventist,high,True,True,
+414,Stauffer Mennonite Church,Other Protestant,high,True,False,Anabaptist
+415,"Seventh Day Baptist General Conference, USA and Canada",Baptist,medium,True,False,"Seventh Day Baptists: Baptist, sabbatarian"
+416,American Sikh Council,No CES category,high,False,True,Sikh; no adherents
+419,Southern Baptist Convention,Baptist,high,True,True,
+421,Southern Methodist Church,Methodist,high,False,False,
+423,Syriac Orthodox Church of Antioch,Eastern or Greek Orthodox,high,True,False,
+424,Tampico Amish-Mennonite,Other Protestant,high,True,False,Anabaptist
+425,Tao,No CES category,high,False,False,
+431,Ukrainian Orthodox Church of the USA,Eastern or Greek Orthodox,high,True,False,
+432,Unaffiliated Amish-Mennonite (Conservative),Other Protestant,high,True,False,Anabaptist
+435,Unitarian Universalist Association of Congregations,No CES category,high,True,True,Unitarian Universalist; overall ratio R
+437,Union of Messianic Jewish Congregations,Other Protestant,low,False,False,Messianic: members may answer Jewish or Christian
+438,Church of the United Brethren in Christ USA,Methodist,low,True,False,United Brethren: Wesleyan-Arminian
+439,United Catholic Church,Roman Catholic,low,True,False,independent/Old Catholic body
+443,United Church of Christ,Congregational or United Church of Christ,high,True,True,
+445,"United Holy Church of America, Inc.",Pentecostal,medium,True,False,United Holy Church: Holiness-Pentecostal
+449,United Methodist Church,Methodist,high,True,True,
+454,United Pentecostal Church International,Pentecostal,high,False,True,
+455,United Reformed Churches in North America,Reformed,high,True,False,
+459,United Zion Church,Other Protestant,medium,True,False,River Brethren (Anabaptist-pietist)
+461,Unity of the Brethren,Other Protestant,high,False,False,Moravian heritage
+462,Vedanta Society,Hindu,medium,False,False,Vedanta Society: Hindu-derived
+463,Vineyard USA,Nondenominational or Independent Church,medium,True,True,"Vineyard: charismatic network, often self-described nondenominational; could be Pentecostal"
+467,Wesleyan Church,Holiness,medium,True,True,Wesleyan Holiness; could be Methodist
+469,Wisconsin Evangelical Lutheran Synod,Lutheran,high,True,True,
+490,Zoroastrian,No CES category,high,False,False,
+500,Non-denominational Christian Churches,Nondenominational or Independent Church,high,True,True,
+890,Mahayana Buddhist,Buddhist,high,True,True,
+891,Theravada Buddhist,Buddhist,high,True,True,
+892,Vajarayana Buddhist,Buddhist,high,True,True,
+895,Hindu Temples,Hindu,high,True,True,
+896,Hindu Yoga and Meditation,Hindu,medium,True,True,yoga/meditation groups; members may not identify as Hindu
+904,American Ethical Union,No CES category,high,False,False,
+A47,Church of the Living God (Christian Workers for Fellowship),Pentecostal,low,False,False,Black Holiness-Pentecostal
+C22,Church of God and Saints of Christ,Other Protestant,low,False,False,Church of God and Saints of Christ: Black Hebrew Israelite
+C51,Old Order German Baptist Church,Other Protestant,high,True,False,"German Baptist = Brethren (Anabaptist), not Baptist"
+D59,Church of the Living God: Pillar and Ground of the Truth,Pentecostal,low,False,False,Black Holiness-Pentecostal
+D66,Liberal Catholic Church,Roman Catholic,low,False,False,independent/Old Catholic body
+D71,Pentecostal Assemblies of the World,Pentecostal,high,True,False,
+D83,Christ's Sanctified Holy Church,Holiness,low,False,False,
+D92,"House of God, Holy Church of the Living God, The Pillar and Ground of the Truth, House of Prayer for All People",Pentecostal,low,False,False,Black Holiness-Pentecostal
+E54,"Bible Way Church of Our Lord Jesus Christ World Wide, Inc.",Pentecostal,high,True,False,Oneness Pentecostal
+F01,Anglican Catholic Church,Roman Catholic,low,False,False,independent/Old Catholic body
+F10,Christian Congregation in North America,Pentecostal,medium,False,True,Italian Pentecostal
+F13,Church of Christ,Church of Christ or Disciples of Christ,low,False,False,ambiguous name
+F16,Church of God of the Firstborn,Pentecostal,low,False,False,
+F23,Full Gospel Assemblies International,Pentecostal,medium,False,False,
+F26,Kentucky Christian Conference,Church of Christ or Disciples of Christ,low,False,False,Christian Connection heritage
+F27,Keystone Mennonite Fellowship,Other Protestant,high,True,False,Anabaptist
+F28,Malankara Mar Thoma Church,Eastern or Greek Orthodox,low,True,False,Mar Thoma: reformed Oriental; could be Protestant
+F31,Nationwide Fellowship Mennonite Churches,Other Protestant,high,True,False,Anabaptist
+F32,North Carolina Congregational Conference,Congregational or United Church of Christ,high,False,False,
+F35,"Old German Baptist Brethren, New Conference",Other Protestant,high,True,False,Brethren (Anabaptist)
+F38,Pilgrim Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+F41,Reformed Baptist Network,Baptist,high,False,False,Reformed Baptist
+F48,Southeastern Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+F49,Southern Illinois Christian Conference,Church of Christ or Disciples of Christ,low,False,False,Christian Connection heritage
+F51,Sovereign Grace Churches,Reformed,low,False,False,"Reformed-charismatic, baptistic"
+F52,Syro-Russian Orthodox Catholic Church,Eastern or Greek Orthodox,high,False,False,
+F53,Church of God,Pentecostal,low,False,False,ambiguous Church of God
+F54,The local churches,Nondenominational or Independent Church,low,False,True,The local churches (Witness Lee)
+F57,"United American Free Will Baptist Denomination, Inc.",Baptist,high,False,False,
+F58,United House of Prayer,Pentecostal,low,True,False,United House of Prayer
+FD1,Midwest Mennonite Fellowship,Other Protestant,high,True,False,Anabaptist
+FD2,Northeastern Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+FD3,Old Brethren German Baptist,Other Protestant,high,True,False,Brethren (Anabaptist)
+FD4,Old Wenger Mennonite Church,Other Protestant,high,True,False,Anabaptist
+FD5,South Atlantic Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+FD6,Unaffiliated Conservative Mennonite (Grandview fellowship),Other Protestant,high,True,False,Anabaptist
+FD7,Washington-Franklin Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+FD8,Western Conservative Mennonite Fellowship,Other Protestant,high,True,False,Anabaptist
+FD9,Wisler Mennonite Conference (Ohio),Other Protestant,high,True,False,Anabaptist
+FDT,Bethel Fellowship Mennonite Churches,Other Protestant,high,True,False,Anabaptist
+FDU,Christian Apostolic Church,Other Protestant,medium,True,False,
+FDV,Conservative Mennonite Churches of York and Adams Counties PA,Other Protestant,high,True,False,Anabaptist
+FDW,Cumberland Valley Mennonite Church,Other Protestant,high,True,False,Anabaptist
+FDX,Haven Mennonite Fellowship,Other Protestant,high,True,False,Anabaptist
+FDY,Little Flock Mennonite Churches,Other Protestant,high,True,False,Anabaptist
+FDZ,Mid-Atlantic Mennonite Fellowship,Other Protestant,high,True,False,Anabaptist
+FE1,Wisler Mennonite Conference (Ohio-Indiana),Other Protestant,high,True,False,Anabaptist
+FE2,Hope Mennonite Fellowship,Other Protestant,high,True,False,Anabaptist
+FE8,Bible Methodist Connection,Methodist,medium,False,False,Holiness Methodist
+FE9,International Communion of the Charismatic Episcopal Church,Episcopalian,medium,False,False,Charismatic Episcopal
+FER,Unification Church,No CES category,high,False,True,
+FEX,Apostolic Christian Faith,Other Protestant,medium,True,False,
+FEY,Appalachian Mennonite Church,Other Protestant,high,True,False,Anabaptist
+FEZ,Believers in Christ,Other Protestant,low,True,False,unknown
+FF1,Christian Communities,Other Protestant,low,True,False,unknown
+FF2,Old German Baptist Brethren,Other Protestant,high,True,False,Brethren (Anabaptist)
+FF3,Original Virginia Conference Old Order Mennonite,Other Protestant,high,True,False,Anabaptist
+FF4,Pleasant View Old Order (Virginia) Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+FF5,Riverdale Old Order (Virginia) Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+FF6,Covenant Presbyterian Church,Presbyterian,high,False,False,
+FF7,Apostolic Christian Church (Nazarene) - East Conference,Other Protestant,medium,True,False,
+FF8,Apostolic Christian Church (Nazarene) - West Conference,Other Protestant,medium,True,False,
+FFA,Free Presbyterian Church of Scotland,Presbyterian,high,False,False,
+FFB,Reformed Congregations of North America,Reformed,high,True,False,
+FFC,Orthodox Lutheran Confessional Conference,Lutheran,high,False,False,
+FFD,Independent Lutheran Diocese,Lutheran,high,True,False,
+FFE,Evangelical Lutheran Diocese of North America,Lutheran,high,False,False,
+FFF,Evangelical Lutheran Conference and Ministerium of North America,Lutheran,high,False,False,
+FFG,Concordia Lutheran Conference,Lutheran,high,False,False,
+FFH,Old Apostolic Lutheran Church of America,Lutheran,high,False,False,
+FFJ,Laestadian Lutheran Church,Lutheran,high,False,False,
+FFK,Church of the Genuine Orthodox Christians,Eastern or Greek Orthodox,high,True,False,
+FFL,Knanaya Churches in the USA,Eastern or Greek Orthodox,medium,True,False,Syriac
+FFM,Catholic Apostolic Church in North America,Roman Catholic,low,False,False,independent/Old Catholic body
+FFN,Orthodox Old Roman Catholic Communion,Roman Catholic,low,False,False,independent/Old Catholic body
+FFP,Ecumenical Catholic Communion,Roman Catholic,low,True,False,independent/Old Catholic body
+FFQ,Vanguard Presbytery,Presbyterian,high,False,False,
+FFR,Full Gospel Christian Assemblies International,Pentecostal,medium,True,True,
+FFS,Anabaptist Disciples of Christ,Other Protestant,medium,True,False,Anabaptist
+FFT,Dunkard Brethren Church,Other Protestant,high,True,False,Anabaptist
+FFU,Meadow Springs Old Order Mennonite,Other Protestant,high,True,False,Anabaptist
+FFV,Belarusan Autocephalous Orthodox Church,Eastern or Greek Orthodox,high,False,False,
+FFW,ECO: A Covenant Order of Presbyterians,Presbyterian,high,False,False,
+FFX,Indian Bottom Association of Old Regular Baptists,Baptist,high,True,False,
+FFY,Northern New Salem Association of Old Regular Baptists,Baptist,high,True,False,
+FFZ,Sardis Association of Old Regular Baptists,Baptist,high,True,False,
+FG1,Solid Rock Association of Old Time Baptists,Baptist,high,True,False,
+FG2,Anglican Province of Christ the King,Episcopalian,high,False,False,
+FG3,Anglican Province of America,Episcopalian,high,False,False,
+FG4,Anglican Church in America,Episcopalian,high,False,False,
+FG5,United Episcopal Church of North America,Episcopalian,medium,False,False,
+FG6,American Anglican Church,Episcopalian,high,False,False,
+FG7,Diocese of the Holy Cross,Episcopalian,high,False,False,continuing Anglican
+FG8,Episcopal Missionary Church,Episcopalian,medium,False,False,
+FG9,Holy Catholic Church Anglican Rite,Episcopalian,high,False,False,"continuing Anglican, despite ""Catholic"" in name"
+FGA,Orthodox Anglican Church,Episcopalian,high,False,False,
+FGB,Reformed Bible Church,Reformed,low,False,False,
+FGD,Higher Ground Always Abounding Assemblies,Pentecostal,low,False,False,
+FGJ,Assemblies of the Lord Jesus Christ,Pentecostal,high,False,False,Oneness Pentecostal
+FGK,Ecumenical Catholic Church,Roman Catholic,low,False,False,independent/Old Catholic body
+FGL,Fellowship of Christian Assemblies,Pentecostal,medium,False,False,
+FGM,Grace Communion International,Other Protestant,low,False,True,Grace Communion (former Worldwide Church of God)
+FGN,United Church of God,Other Protestant,low,False,False,United Church of God: Armstrong sabbatarian
+FGP,Every Nation,Nondenominational or Independent Church,medium,False,False,Every Nation: charismatic network
+FGQ,Twelve Tribes,Other Protestant,low,False,False,Twelve Tribes
+FGR,Independent Judaism,Jewish,high,True,False,
+FGS,Chabad Judaism,Jewish,high,False,True,
+FGV,Union American Methodist Episcopal Church,Methodist,high,False,False,
+FHF,Unaffiliated Conservative Mennonite,Other Protestant,high,True,False,Anabaptist
+FHG,Remnant: Charity Ministries and related,Other Protestant,medium,False,False,Anabaptist
+FHH,Unaffiliated Amish-Mennonite (Spring Garden network),Other Protestant,high,True,False,Anabaptist
+FHJ,Agape Christian Fellowship,Other Protestant,low,True,False,unknown
+FHK,Independent Conservative Brethren,Other Protestant,medium,True,False,Brethren
+FHM,Reidenbach Mennonite,Other Protestant,high,True,False,Anabaptist
+FHN,German Apostolic / Christian Apostolic Churches,Other Protestant,medium,True,False,
+FHP,Nazarene Christian Congregation (Side A or B),Other Protestant,medium,True,False,
+FHQ,Hoover Old Order Mennonite Church,Other Protestant,high,True,False,Anabaptist
+FHR,Unaffiliated Mennonite (Wisler Christian Fellowship),Other Protestant,high,True,False,Anabaptist
+FHS,Old Brethren (California),Other Protestant,medium,True,False,Brethren
+FHT,Old Brethren (Goshen),Other Protestant,medium,True,False,Brethren
+FHU,Orthodox Mennonite Church,Other Protestant,high,True,False,Anabaptist
+FHV,Stauffer Mennonite (independent groups),Other Protestant,high,True,False,Anabaptist
+FHW,Biblical Mennonite Alliance,Other Protestant,high,True,False,Anabaptist
+FHX,Dariusleut Hutterite,Other Protestant,high,True,False,Anabaptist
+FHY,Hutterite Christian Communities,Other Protestant,high,True,False,Anabaptist
+FHZ,Lehrerleut Hutterite,Other Protestant,high,True,False,Anabaptist
+FJ1,Schmiedeleut Hutterite Group 1,Other Protestant,high,True,False,Anabaptist
+FJ2,Schmiedeleut Hutterite Group 2,Other Protestant,high,True,False,Anabaptist
+FJ3,Weaverland Mennonite Conference,Other Protestant,high,True,False,Anabaptist
+FJ4,German Baptist Brethren,Other Protestant,high,True,False,Brethren (Anabaptist)
+FJ5,Westminster Evangelical Presbyterian Church,Presbyterian,high,False,False,
+FJ6,Evangel Presbytery,Presbyterian,high,False,False,

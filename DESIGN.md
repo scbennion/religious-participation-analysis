@@ -15,12 +15,16 @@ Method, formulas and rationale: see `METHODOLOGY.md`. This file covers coding de
 church_pipeline.py        # all pipeline functions, one section per step (~250 lines)
 church_pipeline.ipynb     # NEW notebook: calls the functions, shows tables/maps
 test_church_pipeline.py   # pytest, small hand-made fixtures
-crosswalks/
-  usrc_bodies.csv         # group_code, group_name, category
-  osm_tags.csv            # osm_tag, usrc_group_code OR category (generic tags)
-  ces_writeins.csv        # write-in text -> category
+mappings/
+  usrc_bodies.csv         # group_code, group_name, category, confidence, has_adherents, in_salt_lake, note (all 372 bodies)
+  osm_tags.csv            # osm_key (denomination|religion), osm_value, usrc_group_code OR category, confidence, note
+  ces_writeins.csv        # ces_field (religpew_t|religpew_protestant_t), text_lower, category, confidence, note
 outputs/                  # generated; git-ignored
 ```
+- Category labels are CES answer labels, plus `Other Protestant` (CES `religpew_protestant == "Something else"`) and `No CES category` (uses overall ratio R).
+- Read `group_code` as a string (codes like `081`, `A47`).
+- An `osm_tags.csv` row with neither a code nor a category means "unmatched on purpose".
+- Write-in matching = lowercase + strip, then exact match.
 Pipeline steps below are sections of `church_pipeline.py`, each a few short functions. A `run(county)` function chains them.
 
 ## Data facts

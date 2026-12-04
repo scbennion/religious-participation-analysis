@@ -1,0 +1,111 @@
+osm_key,osm_value,usrc_group_code,category,confidence,note
+denomination,mormon,151,,high,LDS
+denomination,latter_day_saints,151,,high,LDS
+denomination,latter-day_saints,151,,high,LDS
+denomination,roman_catholic,081,,high,
+denomination,maronite,081,,high,Eastern Catholic; counted within Catholic Church in USRC
+denomination,jehovahs_witness,272,,high,
+denomination,greek_orthodox,246,,high,
+denomination,serbian_orthodox,410,,high,
+denomination,russian_orthodox,,Eastern or Greek Orthodox,medium,"several Russian Orthodox bodies in USRC (OCA, ROCOR, Patriarchal Parishes)"
+denomination,orthodox,,Eastern or Greek Orthodox,medium,generic
+denomination,seventh_day_adventist,413,,high,
+denomination,united_methodist,449,,high,
+denomination,african_methodist_episcopal,003,,high,
+denomination,methodist,,Methodist,medium,generic
+denomination,free_church_of_tonga,,Methodist,low,Free Church of Tonga is Methodist; no USRC body
+denomination,baptist,,Baptist,medium,generic
+denomination,lutheran,,Lutheran,medium,generic
+denomination,presbyterian,,Presbyterian,medium,generic
+denomination,pentecostal,,Pentecostal,medium,generic
+denomination,apostolic,,Pentecostal,low,usually Apostolic/Oneness Pentecostal
+denomination,foursquare,263,,high,
+denomination,episcopal,193,,high,
+denomination,anglican,,Episcopalian,medium,"OSM uses anglican for both Episcopal Church and ACNA; split by adherents"
+denomination,united_church_of_christ,443,,high,
+denomination,nondenominational,500,,high,
+denomination,free_evangelical,203,,high,Evangelical Free Church of America
+denomination,christ_scientist,111,,high,
+denomination,community_of_christ,173,,high,
+denomination,salvation_army,403,,high,
+denomination,lubavitch,FGS,,high,Chabad
+denomination,conservative;reform,,Jewish,medium,tagged with two Jewish movements
+denomination,house_of_aaron,,,low,Aaronic Order (Utah); no USRC body -> unmatched
+denomination,christian,,,low,too generic -> unmatched
+religion,muslim,267,,high,used only when denomination is missing
+religion,jewish,,Jewish,medium,used only when denomination is missing
+religion,buddhist,,Buddhist,medium,used only when denomination is missing
+religion,hindu,,Hindu,medium,used only when denomination is missing
+religion,unitarian_universalist,435,,high,used only when denomination is missing
+religion,spiritualist,303,,medium,used only when denomination is missing
+religion,scientologist,,,low,no USRC body -> unmatched
+religion,multifaith,,,low,no USRC body -> unmatched
+name_exclude,school,,,high,not a place of worship
+name_exclude,reception center,,,high,event venue
+name_exclude,rescue mission,,,medium,shelter; attendees transient
+name_exclude,presbytery,,,high,administrative office
+name_exclude,worship wall,,,high,memorial
+name_exclude,it solutions,,,high,business mis-tagged in OSM
+name_exclude,church of the living dead,,,medium,not a congregation (likely attraction)
+name_exclude,hospital,,,high,transient chapel
+name_exclude,medical center,,,high,transient chapel
+name_exclude,airport,,,high,transient chapel
+name_exclude,cemetery,,,high,transient chapel
+name_exclude,mortuary,,,high,transient chapel
+name_exclude,wedding,,,high,transient chapel
+name_exclude,shrine,,,medium,no regular congregation
+name_exclude,institute of religion,,,high,LDS Institute; attendees belong to home wards
+name_contains,latter-day saints,151,,high,
+name_contains,latter day saints,151,,high,
+name_contains,kingdom hall,272,,high,
+name_contains,seventh-day adventist,413,,high,
+name_contains,seventh day adventist,413,,high,
+name_contains,church of god in christ,141,,high,
+name_contains,nazarene,165,,high,
+name_contains,nazerene,165,,high,misspelling seen in OSM
+name_contains,assembly of god,053,,high,
+name_contains,assemblies of god,053,,high,
+name_contains,foursquare,263,,high,
+name_contains,vineyard,463,,high,
+name_contains,calvary chapel,084,,high,
+name_contains,evangelical free,203,,high,
+name_contains,christian reformed,105,,high,
+name_contains,united church of christ,443,,high,
+name_contains,disciples of christ,093,,high,
+name_contains,church of christ,167,,medium,Churches of Christ; could be another Stone-Campbell body
+name_contains,new apostolic,309,,high,
+name_contains,new apolistic,309,,high,misspelling seen in OSM
+name_contains,united methodist,449,,high,
+name_contains,wesleyan church of tonga,,Methodist,high,Free Wesleyan Church of Tonga is Methodist
+name_contains,weslayan church of tonga,,Methodist,high,misspelling seen in OSM
+name_contains,wesleyan,467,,medium,
+name_contains,methodist,,Methodist,high,
+name_contains,baptist,,Baptist,high,
+name_contains,lutheran,,Lutheran,high,
+name_contains,presbyterian,,Presbyterian,high,
+name_contains,episcopal,193,,high,
+name_contains,anglican,,Episcopalian,high,
+name_contains,pentecostal,,Pentecostal,high,
+name_contains,full gospel,,Pentecostal,low,
+name_contains,church of god,,Pentecostal,low,ambiguous: Cleveland (Pentecostal) vs Anderson (Holiness)
+name_contains,iglesia de dios,,Pentecostal,low,Spanish 'Church of God'
+name_contains,catholic,081,,medium,
+name_contains,orthodox,,Eastern or Greek Orthodox,medium,
+name_contains,christian science,111,,high,
+name_contains,unitarian,435,,high,
+name_contains,sikh,416,,high,
+name_contains,gurdwara,416,,high,
+name_contains,mosque,267,,high,
+name_contains,masjid,267,,high,
+name_contains,islamic,267,,high,
+name_contains,synagogue,,Jewish,high,
+name_contains,buddhist,,Buddhist,high,
+name_contains,hindu,,Hindu,high,
+name_contains,iglesia ni,,,low,Iglesia ni Cristo: no USRC body -> unmatched
+name_contains,church,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
+name_contains,iglesia,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
+name_contains,christian center,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
+name_contains,bible center,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
+name_contains,worship center,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
+name_contains,fellowship,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)
+name_contains,christian,,Nondenominational or Independent Church,low,GENERIC NAME: assumed independent; verify (future work)

@@ -1,0 +1,53 @@
+ces_field,text_lower,category,confidence,note
+religpew_t,baptist,Baptist,high,
+religpew_t,babtist,Baptist,high,
+religpew_t,christian/ baptist,Baptist,high,
+religpew_t,catholic,Roman Catholic,high,
+religpew_t,catholic/christian,Roman Catholic,medium,
+religpew_t,lutheran,Lutheran,high,
+religpew_t,presbyterian,Presbyterian,high,
+religpew_t,pentecostal,Pentecostal,high,
+religpew_t,penacostal,Pentecostal,high,
+religpew_t,apostolic,Pentecostal,medium,
+religpew_t,cogic,Pentecostal,high,Church of God in Christ
+religpew_t,church of christ,Church of Christ or Disciples of Christ,high,
+religpew_t,nazareene,Holiness,high,
+religpew_t,church of england,Episcopalian,high,
+religpew_t,anabaptist/mennonite,Other Protestant,high,
+religpew_t,church of jesus christ of latter-day saints,Mormon,high,
+religpew_t,the church of jesus christ of latter day saints,Mormon,high,
+religpew_t,non denominational,Nondenominational or Independent Church,high,
+religpew_t,non demonatiol,Nondenominational or Independent Church,high,
+religpew_t,non-denominational christian,Nondenominational or Independent Church,high,
+religpew_t,non denominational christian,Nondenominational or Independent Church,high,
+religpew_t,"christian, non denomination",Nondenominational or Independent Church,high,
+religpew_t,non denominational christian with a strong reverence for judaism,Nondenominational or Independent Church,high,
+religpew_t,christian,Nondenominational or Independent Church,medium,"""Just Christian"": chose Something else over Protestant/Catholic, so no denominational identity; 45% monthly+ (see METHODOLOGY 3.2)"
+religpew_t,christianity,Nondenominational or Independent Church,medium,same as christian
+religpew_t,cristian,Nondenominational or Independent Church,medium,same as christian
+religpew_t,cristiana,Nondenominational or Independent Church,medium,same as christian
+religpew_t,christain,Nondenominational or Independent Church,medium,same as christian
+religpew_t,christan,Nondenominational or Independent Church,medium,same as christian
+religpew_t,i’m a christian,Nondenominational or Independent Church,medium,same as christian
+religpew_t,i’m a regular faith based christian.,Nondenominational or Independent Church,medium,same as christian
+religpew_t,born again christian,Nondenominational or Independent Church,medium,same as christian
+religpew_t,born again,Nondenominational or Independent Church,medium,same as christian
+religpew_t,evangelical,Nondenominational or Independent Church,medium,same as christian
+religpew_t,follower of christ,Nondenominational or Independent Church,medium,same as christian
+religpew_t,follower of jesus christ.,Nondenominational or Independent Church,medium,same as christian
+religpew_t,jesus christ,Nondenominational or Independent Church,medium,same as christian
+religpew_t,bible only,Nondenominational or Independent Church,medium,same as christian
+religpew_t,bible is all authority,Nondenominational or Independent Church,medium,same as christian
+religpew_protestant_t,nazarene,Holiness,high,
+religpew_protestant_t,united methodist,Methodist,high,
+religpew_protestant_t,global methodist,Methodist,high,
+religpew_protestant_t,free methodist,Methodist,high,matches usrc_bodies.csv (Free Methodist -> Methodist)
+religpew_protestant_t,assemblies of god,Pentecostal,high,
+religpew_protestant_t,apostolic,Pentecostal,medium,
+religpew_protestant_t,charasmatic,Pentecostal,medium,
+religpew_protestant_t,non denominational,Nondenominational or Independent Church,high,
+religpew_protestant_t,christian,Nondenominational or Independent Church,medium,
+religpew_protestant_t,born again christian,Nondenominational or Independent Church,medium,
+religpew_protestant_t,evangelical christian,Nondenominational or Independent Church,medium,
+religpew_protestant_t,christian church,Church of Christ or Disciples of Christ,low,could be nondenominational
+religpew_protestant_t,first church of god,Holiness,low,likely Church of God (Anderson)

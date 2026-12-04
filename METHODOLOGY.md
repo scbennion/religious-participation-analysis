@@ -18,7 +18,7 @@ Estimate, for each place of worship in a county, the number of people who attend
 
 ## 3. Method
 
-### 3.1 Categories (crosswalk)
+### 3.1 Categories (mappings)
 Both data sources are mapped to a shared set of **categories**:
 - CES religions: Catholic, Mormon (LDS), Orthodox, Jewish, Muslim, Buddhist, Hindu.
 - CES Protestant families (`religpew_protestant`): Baptist, Methodist, Nondenominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Church of Christ/Disciples, Congregational/UCC, Holiness, Reformed, Adventist, Other Protestant. Jehovah's Witnesses are their own category, because USRC treats them as their own tradition.
@@ -33,7 +33,7 @@ A category must have **at least 30 CES respondents**. A Protestant family below 
 - W = Σ w over all respondents
 
 **Respondents who answered "Something else" or "Nothing in particular" but attend monthly+** (about 16% of weighted monthly attenders) are handled in two steps:
-1. Clear denominational write-ins (`religpew_t`, e.g., "Baptist", "Catholic") are recoded to their category.
+1. Clear denominational write-ins (`religpew_t`, e.g., "Baptist", "Catholic") are recoded to their category (`mappings/ces_writeins.csv`). Write-ins of just "Christian" (including misspellings) and similar answers ("born again", "follower of Christ") are recoded to Nondenominational. These respondents were offered Protestant and Catholic, chose "Something else", and described themselves only as Christian. That fits Christians who don't identify with any denomination. Their monthly attendance (45%, n = 112) is in line with Nondenominational Protestants (55%).
 2. The rest are spread across categories in proportion to each category's attenders, using the factor
 
   k = (Σ_c M_c + M_spread) / Σ_c M_c
