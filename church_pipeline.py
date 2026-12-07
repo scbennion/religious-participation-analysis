@@ -160,6 +160,7 @@ def county_bodies(usrc, county, state, ratios, overall):
     ratio_by_category = dict(zip(ratios.category, ratios.ratio))
     bodies["ratio"] = bodies.category.map(ratio_by_category).fillna(overall)
     bodies["attenders"] = (bodies.ratio * bodies.adherents.fillna(0)).round().astype(int)
+    bodies["attenders_per_congregation"] = bodies.attenders / bodies.congregations  # average, for display
     return bodies.reset_index(drop=True)
 
 
