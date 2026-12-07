@@ -45,7 +45,7 @@ Pipeline steps below are sections of `church_pipeline.py`, each a few short func
    - Map respondents to categories: Protestants by family, Jehovah's Witnesses separate, write-ins via `ces_writeins.csv`.
    - Compute weighted M_c and W, and n per category.
    - Merge Protestant families with n < 30 into "Protestant".
-   - Apply the spread factor k for "Something else" and "Nothing in particular".
+   - Apply the spread factor k for "Something else", "Nothing in particular", Atheist, Agnostic and missing religion.
    - Output a table: category, n, share, monthly_rate, attenders.
 2. **usrc**
    - Clean the file and join `usrc_bodies.csv`.

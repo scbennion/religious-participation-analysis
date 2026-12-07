@@ -34,7 +34,7 @@ A category must have **at least 30 CES respondents**. A Protestant family below 
 
 **Respondents who answered "Something else" or "Nothing in particular" but attend monthly+** (about 16% of weighted monthly attenders) are handled in two steps:
 1. Clear denominational write-ins (`religpew_t`, e.g., "Baptist", "Catholic") are recoded to their category (`mappings/ces_writeins.csv`). Write-ins of just "Christian" (including misspellings) and similar answers ("born again", "follower of Christ") are recoded to Nondenominational. These respondents were offered Protestant and Catholic, chose "Something else", and described themselves only as Christian. That fits Christians who don't identify with any denomination. Their monthly attendance (45%, n = 112) is in line with Nondenominational Protestants (55%).
-2. The rest (14.8% of all monthly attenders in CES 2025) are spread across all categories in proportion to each category's attenders, using the factor
+2. The rest are spread across all categories in proportion to each category's attenders. **Atheist, Agnostic and no-answer (missing religion) monthly attenders** (about 1.1% of monthly attenders, n = 54) are spread the same way: they attend services, so they belong in the congregation network. Together these are 15.7% of all monthly attenders in CES 2025. The spread uses the factor
 
   k = (Σ_c M_c + M_spread) / Σ_c M_c
 
@@ -83,7 +83,7 @@ Attenders are split equally across a body's congregations in the county. All cou
 2. Each category's share of children equals its share of adults.
 3. Attendance rates did not change meaningfully between 2020 (USRC) and 2025 (CES).
 4. The ratio r_c is the same in every county and for every body within a category. In particular, Utah LDS members are assumed to attend at the national LDS rate.
-5. "Something else" and "Nothing in particular" monthly attenders are distributed like everyone else.
+5. "Something else", "Nothing in particular", Atheist, Agnostic and no-answer monthly attenders are distributed like everyone else.
 6. Attenders are spread equally across a body's congregations in a county.
 7. OSM places of worship are complete and correctly tagged.
 
@@ -109,15 +109,15 @@ Attenders are split equally across a body's congregations in the county. All cou
 - Pool CES cumulative years (e.g., 2020–2025) for larger samples.
 - Use the RELTRAD split (Conservative, Mainline and Black Protestant) instead of Protestant families.
 - Confidence intervals for r_c (e.g., bootstrap over CES respondents).
-- Sensitivity analyses: excluding vs. spreading "Something else"/"Nothing in particular"; weekly vs. monthly threshold.
+- Sensitivity analyses: excluding vs. spreading "Something else"/"Nothing in particular"/Atheist/Agnostic/no answer; weekly vs. monthly threshold.
 - Estimate adherents for bodies with no adherent counts (35 of 1,670 Salt Lake County congregations) instead of absorbing them in r_c.
 - Traditions where almost no bodies report adherents (e.g., Chabad, "Other") are under-represented.
 
 **Problems noted but not addressed:**
 - Utah-specific LDS ratio, e.g., from a larger Utah survey sample.
 - Tradition-specific share of children (LDS households have more children).
-- Atheist/agnostic monthly attenders (about 0.7% of attenders) are dropped.
 - Unequal congregation sizes (e.g., weight by building size or service times).
+- Unplaced attenders are counted in county totals but are missing from the network (Salt Lake County: 4,981, see `unplaced.csv`). Largest: Mennonite Brethren (~1,400; check its body mapping, which is unexpected for Utah), Reform Judaism (~800), Bahá'í (~700), Hindu Yoga and Meditation (~500), ROCOR (~430). Fix by adding OSM tag/name rules for these bodies.
 - Verify each generic-name site ("… Christian Church", "… Community Church") individually, e.g., by web search, recording the source and date; and identify unnamed sites by address. In v1 these are assumed Nondenominational or left unmatched.
 - Identify unnamed OSM sites (13 of 719 in Salt Lake County, likely mostly LDS meetinghouses) by matching each to the nearest place in Overture Maps Places (open data, CDLA Permissive 2.0 / Apache 2.0, national coverage, includes religious organizations). Google Maps is not suitable: its terms do not allow storing place details for a published dataset.
 - Validate OSM coverage both ways: a sample of OSM sites against directories, and directories against OSM.

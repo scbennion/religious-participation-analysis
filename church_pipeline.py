@@ -31,8 +31,8 @@ JEHOVAHS_WITNESS = "Jehovah's Witness"
 OTHER_PROTESTANT = "Other Protestant"
 PROTESTANT = "Protestant"            # used only if a family is merged (n < 30)
 NO_CES_CATEGORY = "No CES category"  # USRC bodies that use the overall ratio
-SPREAD = "spread"                    # "Something else" / "Nothing in particular"
-DROPPED = "dropped"                  # atheist, agnostic, missing religion
+SPREAD = "spread"                    # "Something else" / "Nothing in particular" / atheist / agnostic / missing
+DROPPED = "dropped"                  # any other answer (none in CES 2025)
 PRISON_WORDS = ["prison", "jail", "correctional", "detention"]
 
 
@@ -77,7 +77,8 @@ def ces_categories(ces, writeins):
     something_else = religion == "Something else"
     writein = lookup_writeins(writeins, "religpew_t", ces.religpew_t)
     category[something_else] = writein[something_else].fillna(SPREAD)
-    category[religion == "Nothing in particular"] = SPREAD
+    # Atheists, agnostics and non-answers who attend are in the congregation network too
+    category[religion.isin(["Nothing in particular", "Atheist", "Agnostic"]) | religion.isna()] = SPREAD
     return category
 
 
@@ -396,7 +397,7 @@ def run(county="Salt Lake County", state="Utah", sites_path=DATA / "utah_places_
     uncategorized_share = (k - 1) / k
     lines = [f"County: {county}, {state}",
              f"Uncategorized monthly attenders ('Something else' with no usable write-in, "
-             f"'Nothing in particular'): {uncategorized_share:.1%} of all monthly attenders. "
+             f"'Nothing in particular', Atheist, Agnostic, no answer): {uncategorized_share:.1%} of all monthly attenders. "
              f"Spread across all categories in proportion to their attenders (k = {k:.3f}).",
              f"Overall ratio R = {overall:.3f}", f"Small-family merges: {merges or 'none'}", ""] + lines
     lines += ["", "FAILURES:"] + failures if failures else ["", "All checks passed."]
