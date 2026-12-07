@@ -9,6 +9,7 @@ Method, formulas and rationale: see `METHODOLOGY.md`. This file covers coding de
 - Hand-maintained mappings live in CSVs, not in code.
 - Don't add features beyond this doc; ask first.
 - **Never edit the existing notebooks** in `brainstorm_and_understand_data/` (`congregation_integration.ipynb`, `religious_participation.ipynb`, `religious_adherence_analysis.ipynb`, `geojson_analysis.ipynb`). They are the user's exploration record.
+- Edit `church_pipeline.ipynb` only when the user asks for a specific change in it; otherwise put changes in `church_pipeline.py` so the notebook picks them up.
 
 ## Layout
 ```
