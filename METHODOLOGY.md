@@ -27,38 +27,68 @@ Both data sources are mapped to a shared set of **categories**:
 A category must have **at least 30 CES respondents**. A Protestant family below that is merged into a single "Protestant" category. In CES 2025 the smallest family, Reformed, has n = 45.
 
 ### 3.2 Monthly attenders per category (national)
-"Monthly+" means `pew_churatd` is *more than once a week*, *once a week*, or *once or twice a month*. "Don't know" and missing answers are dropped. For each category c, with CES weights w:
+**Monthly+** means `pew_churatd` is *more than once a week*, *once a week* or *once or twice a month*. "Don't know" and missing answers are dropped from every sum.
 
-- M_c = Σ w over monthly+ respondents in c
-- W = Σ w over all respondents
+**Who goes where** (monthly+ respondents):
 
-**Respondents who answered "Something else" or "Nothing in particular" but attend monthly+** (about 16% of weighted monthly attenders) are handled in two steps:
-1. Clear denominational write-ins (`religpew_t`, e.g., "Baptist", "Catholic") are recoded to their category (`mappings/ces_writeins.csv`). Write-ins of just "Christian" (including misspellings) and similar answers ("born again", "follower of Christ") are recoded to Nondenominational. These respondents were offered Protestant and Catholic, chose "Something else", and described themselves only as Christian. That fits Christians who don't identify with any denomination. Their monthly attendance (45%, n = 112) is in line with Nondenominational Protestants (55%).
-2. The rest are spread across all categories in proportion to each category's attenders. **Atheist, Agnostic and no-answer (missing religion) monthly attenders** (about 1.1% of monthly attenders, n = 54) are spread the same way: they attend services, so they belong in the congregation network. Together these are 15.7% of all monthly attenders in CES 2025. The spread uses the factor
+| Group | Who | Share of monthly+ (weighted) |
+|---|---|---|
+| Assigned to category $c$ | Chose a religion or Protestant family; or chose "Something else"/"Nothing in particular" and wrote in a clear denomination (`mappings/ces_writeins.csv`) | 84.3% |
+| Spread group | "Something else" with no usable write-in, "Nothing in particular", Atheist, Agnostic, no religion answer (the last three: 1.1%, n = 54) | 15.7% |
 
-  k = (Σ_c M_c + M_spread) / Σ_c M_c
+Write-ins of just "Christian" (or "born again", "follower of Christ") go to Nondenominational; their monthly attendance (45%, n = 112) is close to Nondenominational Protestants' (55%). The spread group is kept because its members attend, so they belong in the network.
 
-National monthly attenders in category c:
+**Weighted sums.** CES respondents are not a perfectly representative sample, so each one counts with a survey weight that makes the sample match U.S. adult demographics (age, sex, race, education, region, etc.). CES supplies these weights as a separate column, `commonweight` ($w_i$ for respondent $i$), next to the survey answers. All counts below are sums of weights, not of respondents:
 
-  **Attenders_c = k · (M_c / W) · P**, with P = 331,449,281
+$$
+M_c = \sum_{i \,\in\, c,\ \text{monthly+}} w_i
+\qquad\qquad
+M_{\text{spread}} = \sum_{i \,\in\, \text{spread},\ \text{monthly+}} w_i
+\qquad\qquad
+W = \sum_{\text{all } i} w_i
+$$
+
+$M_c / W$ is the share of the population that is in category $c$ **and** attends monthly or more.
+
+**Spread factor.** The spread group's religion is unknown, so every category is scaled up by the same factor:
+
+$$
+k = \frac{\text{all monthly attenders}}{\text{assigned monthly attenders}}
+= \frac{\sum_{c} M_{c} + M_{\text{spread}}}{\sum_{c} M_{c}}
+= \frac{100\%}{84.3\%} \approx 1.187
+$$
+
+The 15.7% is a share of *all* monthly attenders; measured against *assigned* attenders the spread group is 18.7% (15.7 / 84.3), which is why $k$ is 1.187 rather than 1.157. Every category grows by 18.7%, so each keeps its share. For example, Catholics are 27.6% of assigned attenders, so they receive 27.6% of the spread group.
+
+**National monthly attenders** in category $c$, with $P = 331{,}449{,}281$ (U.S. population, 2020):
+
+$$
+\boxed{\;T_c = k \cdot \frac{M_c}{W} \cdot P\;}
+$$
 
 ### 3.3 Ratio of attenders to USRC adherents
-A_c = national USRC adherents of all bodies in category c (only bodies that report adherents).
+Let $A_c$ be the national USRC adherents of all bodies in category $c$ (only bodies that report adherents). The ratio of monthly attenders per adherent is
 
-  **r_c = Attenders_c / A_c**
+$$
+\boxed{\;r_c = \frac{T_c}{A_c}\;}
+$$
 
-- r_c < 1: rolls include people who don't attend monthly (e.g., LDS membership records include inactive members).
-- r_c > 1: some attenders are not on any reported roll, e.g., members of bodies that report no adherent counts. This absorbs those bodies without estimating them separately.
-- USRC bodies with no matching CES category (e.g., Bahá'í Faith, Unitarian Universalist Association) use the **overall** ratio across all categories, R = Σ Attenders_c / Σ A_c, not a religion-specific ratio. CES has no answer option for these religions; their members are in "Something else". These bodies are small:
+- $r_c < 1$: rolls include people who don't attend monthly (e.g., LDS membership records include inactive members).
+- $r_c > 1$: some attenders are not on any reported roll, e.g., members of bodies that report no adherent counts. This absorbs those bodies without estimating them separately.
+- USRC bodies with no matching CES category (e.g., Bahá'í Faith, Unitarian Universalist Association) use the **overall** ratio across all categories, $R = \sum_c T_c \big/ \sum_c A_c$, not a religion-specific ratio. CES has no answer option for these religions; their members are in "Something else". These bodies are small:
   - **Bahá'í Faith USA:** 178,727 adherents in USRC 2020, 0.11% of all USRC adherents and about 0.05% of the U.S. population (Grammich 2023, Table 1; `datasets/USRC_counties.csv`).
   - **Unitarian Universalist Association:** 201,541 adherents, 0.13% of USRC adherents (same sources).
   - **Sikhs:** the American Sikh Council reports 307 congregations but no adherent count, so this ratio never applies to Sikhs. They fall under "bodies with no adherent count" (3.4).
   - Pew's 2023–24 Religious Landscape Study puts all "other world religions" (which includes both Bahá'í and Sikh) at <1% of U.S. adults combined, and gives no separate figure for either (Pew Research Center 2025b).
 
 ### 3.4 County attenders per body
-  **Attenders_g,county = r_c · Adherents_g,county**, for body g in category c.
+For body $g$ in category $c$, with $a_g$ its USRC adherents in the county:
 
-Bodies with no adherent count get no attenders (their attenders are absorbed by r_c; see 3.3).
+$$
+\boxed{\;N_g = \operatorname{round}\left(r_c \cdot a_g\right)\;}
+$$
+
+Bodies with no adherent count get $N_g = 0$ (their attenders are absorbed by $r_c$; see 3.3).
 
 ### 3.5 Places of worship
 - **Excluded:** LDS temples; transient chapels (hospital, airport, cemetery, wedding chapels, shrines); LDS Institute of Religion buildings (most attendees also attend a home ward, the stronger network); OSM points that aren't places of worship (schools, event venues, businesses, offices), identified by name.
@@ -71,25 +101,78 @@ Bodies with no adherent count get no attenders (their attenders are absorbed by 
 - **Unmatched:** unnamed sites with no usable tag get zero attenders and are flagged. Many are likely untagged LDS meetinghouses (e.g., building outlines in Riverton and South Jordan; one checked against Google Maps was an LDS chapel); they are not assumed Nondenominational.
 
 ### 3.6 Congregations per site
-For body g in a county with K_g USRC congregations and S_g matched sites:
-- If K_g ≥ S_g, the congregations are spread across sites as evenly as possible (each site gets ⌊K_g/S_g⌋ or one more). For LDS in Salt Lake County this is about 1,375 wards across about 500 meetinghouses.
-- If K_g < S_g, each site gets one congregation, and the body is flagged.
-- If S_g = 0, the body's attenders are reported as **unplaced**.
+For body $g$ in a county with $K_g$ USRC congregations and $S_g$ matched sites:
+- If $K_g \ge S_g$, the congregations are spread across sites as evenly as possible (each site gets $\lfloor K_g / S_g \rfloor$ or one more). For LDS in Salt Lake County this is about 1,375 wards across about 500 meetinghouses.
+- If $K_g < S_g$, each site gets one congregation, and the body is flagged.
+- If $S_g = 0$, the body's attenders are reported as **unplaced**.
 
-Attenders are split equally across a body's congregations in the county. All county counts are whole people: a body's attenders are rounded once, then split into whole numbers as evenly as possible (e.g., 101 over 5 congregations = 21, 20, 20, 20, 20), so totals are conserved exactly.
+Attenders are split equally across a body's congregations in the county, about $N_g / K_g$ each. All county counts are whole people: a body's attenders are rounded once, then split into whole numbers as evenly as possible (e.g., 101 over 5 congregations = 21, 20, 20, 20, 20), so totals are conserved exactly.
+
+### 3.7 Full formula
+**In words.** For one congregation of body $g$ in category $c$:
+1. Estimate how many Americans in category $c$ attend monthly (CES): $T_c$.
+2. Divide by the category's national USRC adherents to get attenders per adherent: $r_c$.
+3. Multiply by the body's adherents in the county to get its county attenders: $N_g$.
+4. Divide by the body's congregations in the county: $N_g / K_g$.
+
+**Step by step**, using the pieces defined in 3.2–3.4:
+
+$$
+\text{attenders per congregation} = \frac{N_g}{K_g},
+\qquad N_g = \operatorname{round}(a_g \cdot r_c),
+\qquad r_c = \frac{T_c}{A_c},
+\qquad T_c = k \cdot \frac{M_c}{W} \cdot P
+$$
+
+**All in one line**, with each part labeled:
+
+$$
+\text{attenders per congregation}
+= \frac{1}{K_g} \cdot
+\underbrace{\operatorname{round}\!\Bigg( a_g \cdot
+\underbrace{\frac{\;\overbrace{k \cdot \frac{M_c}{W} \cdot P}^{\text{national attenders } T_c}\;}{A_c}}_{\text{attenders per adherent } r_c}
+\Bigg)}_{\text{county attenders } N_g}
+$$
+
+**Worked example: LDS in Salt Lake County** (CES 2025, USRC 2020). Each row multiplies or divides the running result, and the units show what the result now counts.
+
+| Step | Multiply / divide by | Result | Units of result |
+|---|---|---|---|
+| Start | $M_c / W$ (CES weighted share) | 0.00715 | LDS monthly attenders per person |
+| × $P$ | 331,449,281 people | 2,370,506 | LDS monthly attenders (assigned) |
+| × $k$ | 1.187 (spread factor) | 2,812,830 = $T_c$ | LDS monthly attenders (all) |
+| ÷ $A_c$ | 6,523,604 national LDS adherents | 0.431 = $r_c$ | attenders per adherent |
+| × $a_g$ | 609,125 county LDS adherents | 262,641 = $N_g$ (rounded) | county LDS attenders |
+| ÷ $K_g$ | 1,375 county LDS wards | ≈ 191 | attenders per ward |
+
+| Symbol | Meaning | Source |
+|---|---|---|
+| $w_i$ | Survey weight of respondent $i$ | CES `commonweight` |
+| $M_c$ | Weighted monthly+ respondents in category $c$ | CES |
+| $W$ | Weighted respondents, all religions | CES |
+| $M_{\text{spread}}$ | Weighted monthly+ respondents with no category (spread group, 3.2) | CES |
+| $k$ | Spread factor | CES |
+| $P$ | U.S. population, 2020 | Census |
+| $T_c$ | National monthly attenders in $c$ | CES × Census |
+| $A_c$ | National adherents in $c$, reporting bodies only | USRC |
+| $r_c$ | Monthly attenders per adherent in $c$ ($R$ for bodies with no CES category) | — |
+| $a_g$ | County adherents of body $g$ | USRC |
+| $N_g$ | County monthly attenders of body $g$ | — |
+| $K_g$ | County congregations of body $g$ | USRC |
+| $S_g$ | Matched OSM sites of body $g$ | OSM |
 
 ## 4. Assumptions
 1. Children attend at the same rate as adults in their tradition (applied by using total population, not adults).
 2. Each category's share of children equals its share of adults.
 3. Attendance rates did not change meaningfully between 2020 (USRC) and 2025 (CES).
-4. The ratio r_c is the same in every county and for every body within a category. In particular, Utah LDS members are assumed to attend at the national LDS rate.
+4. The ratio $r_c$ is the same in every county and for every body within a category. In particular, Utah LDS members are assumed to attend at the national LDS rate.
 5. "Something else", "Nothing in particular", Atheist, Agnostic and no-answer monthly attenders are distributed like everyone else.
 6. Attenders are spread equally across a body's congregations in a county.
 7. OSM places of worship are complete and correctly tagged.
 
 ## 5. Validation (v1)
 - **Internal consistency:** placed + unplaced attenders = county attenders for each body; congregations assigned = USRC congregations (or flagged); every OSM tag and USRC body is mapped or listed as unmatched.
-- **Sample size:** every category has ≥ 30 CES respondents.
+- **Sample size:** every category has $\ge 30$ CES respondents.
 - **Plausibility:**
   - National monthly attenders ≈ one-third of adults (Pew).
   - Salt Lake County attenders ÷ county population, compared with CES (Salt Lake County 36.8%, n = 57; Utah 41.6%, n = 137).
@@ -102,15 +185,15 @@ Attenders are split equally across a body's congregations in the county. All cou
 - Generic OSM tags (e.g., `baptist`) are split by congregation counts rather than identified.
 - OSM maps buildings, not congregations; congregation counts per building are inferred.
 - USRC and CES measure different things: congregational rolls vs. self-identification.
-- Bodies without a CES category (e.g., Bahá'í, Unitarian Universalist) use the overall ratio R, a rough fill-in rather than a religion-specific estimate.
+- Bodies without a CES category (e.g., Bahá'í, Unitarian Universalist) use the overall ratio $R$, a rough fill-in rather than a religion-specific estimate.
 
 ## 7. Future work
 **Choices deferred in v1:**
 - Pool CES cumulative years (e.g., 2020–2025) for larger samples.
 - Use the RELTRAD split (Conservative, Mainline and Black Protestant) instead of Protestant families.
-- Confidence intervals for r_c (e.g., bootstrap over CES respondents).
+- Confidence intervals for $r_c$ (e.g., bootstrap over CES respondents).
 - Sensitivity analyses: excluding vs. spreading "Something else"/"Nothing in particular"/Atheist/Agnostic/no answer; weekly vs. monthly threshold.
-- Estimate adherents for bodies with no adherent counts (35 of 1,670 Salt Lake County congregations) instead of absorbing them in r_c.
+- Estimate adherents for bodies with no adherent counts (35 of 1,670 Salt Lake County congregations) instead of absorbing them in $r_c$.
 - Traditions where almost no bodies report adherents (e.g., Chabad, "Other") are under-represented.
 
 **Problems noted but not addressed:**
