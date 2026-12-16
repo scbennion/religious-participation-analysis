@@ -29,7 +29,7 @@ def test_ces_categories():
     })
     assert cp.ces_categories(ces, writeins).tolist() == [
         "Baptist", "Holiness", "Nondenominational or Independent Church",
-        cp.SPREAD, cp.SPREAD, cp.DROPPED, "Mormon"]
+        cp.SPREAD, cp.SPREAD, cp.SPREAD, "Mormon"]  # atheists who attend are spread, not dropped
 
 
 def test_attendance_table_spreads_and_scales():

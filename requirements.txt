@@ -4,6 +4,9 @@ numpy==2.5.5
 geopandas==1.2.0
 pyogrio==0.13.0
 shapely==2.2.0
+# download_inputs.py
+requests==2.34.2
+openpyxl==3.1.5
 # interactive map in church_pipeline.ipynb (GeoDataFrame.explore)
 folium==1.0.0
 mapclassify==2.11.0
