@@ -88,3 +88,13 @@ def test_unnamed_site_not_caught_by_name_any():
     assert cp.match_site(site, rules)[0] == "unmatched"
     site["name"] = "The Well"
     assert cp.match_site(site, rules)[0] == "matched"
+
+
+def test_sites_without_some_tags_still_load(tmp_path):
+    import geopandas as gpd
+    from shapely.geometry import Point
+    path = tmp_path / "sites.geojson"
+    gpd.GeoDataFrame({"id": ["node/1"], "name": ["A"]}, geometry=[Point(-111.9, 40.6)],
+                     crs="EPSG:4326").to_file(path, driver="GeoJSON")
+    sites = cp.load_sites(path)
+    assert sites.denomination.isna().all() and sites.building.isna().all()

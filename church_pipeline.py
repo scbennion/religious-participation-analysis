@@ -168,7 +168,8 @@ def county_bodies(usrc, county, state, ratios, overall):
 
 def load_sites(path=DATA / "utah_places_of_worship.geojson"):
     """Load OSM places of worship with the columns the rules use."""
-    sites = gpd.read_file(path)[["id", "name", "denomination", "religion", "building", "geometry"]]
+    # reindex, not [...]: a county where no site has, say, a denomination tag has no such column
+    sites = gpd.read_file(path).reindex(columns=["id", "name", "denomination", "religion", "building", "geometry"])
     sites = sites.rename(columns={"id": "site_id"})
     sites["name"] = sites.name.where(sites.name.notna(), "")  # never the string "nan"
     return sites.sort_values("site_id").reset_index(drop=True)
